@@ -59,7 +59,7 @@ RoleFinder is a production-grade automation system built on n8n that monitors ta
 
 | Feature | Self-Hosted (This Repo) | Managed Service |
 |---------|------------------------|-----------------|
-| **Cost** | ~$42/month (mostly the flat $39 Apify subscription) | Contact for pricing |
+| **Cost** | ~$80/month (mostly the flat Apify subscription) | Contact for pricing |
 | **Setup Time** | 4-6 hours initial setup | 0 hours (done for you) |
 | **Maintenance** | Your responsibility | Fully managed |
 | **Support** | Best-effort via GitHub | Dedicated support channel |
@@ -89,7 +89,7 @@ RoleFinder is purpose-built for a specific use case. To maintain focus and manag
 - **Not an application tracker/CRM** - Doesn't manage applications, interview schedules, follow-ups, or offer negotiations
 - **Not a resume builder or optimizer** - Doesn't generate, rewrite, or improve resumes (uses your existing profile for evaluation)
 - **Not a LinkedIn/Indeed replacement** - Designed to complement, not replace, traditional job search methods
-- **Not infinitely scalable without cost** - Each job evaluation incurs API costs (Apify + Claude); monitoring 500+ companies daily gets expensive
+- **Not infinitely scalable without cost** - Each job evaluation incurs API costs (Apify + Claude); monitoring 1000+ companies daily gets expensive
 
 If you're looking for these features, this project may not be the right fit. Issues requesting non-goal features will be closed with a reference to this section.
 
@@ -474,7 +474,7 @@ Two cost types: **per-job** (Claude evaluation, scales with jobs) and **flat mon
 (Apify subscription + n8n hosting). The Apify actor bills $12 / 1,000 jobs, but that
 draws down the flat **$39/mo** Apify subscription — so Apify is effectively $39/mo until
 you exceed its included volume (~$39 ÷ $0.012 ≈ **3,250 jobs/month**). Figures below are
-measured on a 27-profile fleet.
+measured on a 30-profile fleet.
 
 - **Per job (Claude Sonnet 4.6): ~$0.02–0.03** — varies with job-description length
   (daily run ~$0.020, 7-day backfill ~$0.029)
@@ -485,7 +485,7 @@ measured on a 27-profile fleet.
 - **Single-run ceiling** — one-time 7-day backfill (2026-06-11): **369 jobs** ·
   ~$10.87 Claude · 156 min
 
-**Fleet ≈ $130/month** (~$60 Claude + $39 Apify + ~$30 n8n) ≈ **~$5/user/month** — the
+**Fleet ≈ $100/month** (~$20 Claude + $39 Apify + ~$30 n8n) ≈ **~$5/user/month** — the
 fleet's ~3,000 jobs/mo fits inside the included Apify volume, so Apify stays flat. A
 **single self-hosted profile** (~4 jobs/day, ~120 jobs/mo) is dominated by that flat $39
 Apify fee, so **~$42/month all-in**. The 7-day backfill is the most a *single run*
@@ -806,8 +806,8 @@ Change cron schedule in Main v6.2 and modify email query to include last 7 days.
 
 ## Performance Metrics
 
-**Typical daily run (measured, 27-profile fleet):**
-- Profiles processed: 27
+**Typical daily run (measured, 30-profile fleet):**
+- Profiles processed:30+ 
 - Jobs discovered & AI-evaluated: ~110–120
 - Execution time: ~55 minutes (~2 jobs/min, sequential)
 - Email delivery: <1 second per profile
@@ -920,7 +920,7 @@ After years of relying on traditional job boards, I needed a system that:
 - **Delivered high-signal alerts** instead of overwhelming me with noise
 - **Saved hours of manual searching** every single day
 
-RoleFinder is that system. I built it for myself, and now I use it daily to monitor over 50 target companies and receive personalized job digests every morning.
+RoleFinder is that system. I built it for myself, and now I use it daily to monitor over 500 target companies and receive personalized job digests every morning.
 
 ### From Personal Tool to Open Source
 
