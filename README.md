@@ -29,7 +29,7 @@ RoleFinder is a production-grade automation system built on n8n that monitors ta
 - 📧 **Professional Digests**: HTML email with best matches first
 - 🔄 **Fault Tolerant**: Company-by-company processing survives individual failures
 - 💾 **Complete Tracking**: Raw job data, AI evaluations, and email history preserved
-- 📊 **Cost-Efficient**: ~$5/user/month at fleet scale (~$0.02–0.03/job + flat subscriptions)
+- 📊 **Cost-Efficient**: ~$5/user/month at fleet scale (~$0.02/job for AI scoring + flat subscriptions)
 - 🏗️ **Production Ready**: Comprehensive documentation, error handling, monitoring queries
 
 ---
@@ -59,7 +59,7 @@ RoleFinder is a production-grade automation system built on n8n that monitors ta
 
 | Feature | Self-Hosted (This Repo) | Managed Service |
 |---------|------------------------|-----------------|
-| **Cost** | ~$80/month (mostly the flat Apify subscription) | Contact for pricing |
+| **Cost** | ~$42–67/month for one profile (mostly the flat Apify subscription; the higher figure includes n8n Cloud) | Contact for pricing |
 | **Setup Time** | 4-6 hours initial setup | 0 hours (done for you) |
 | **Maintenance** | Your responsibility | Fully managed |
 | **Support** | Best-effort via GitHub | Dedicated support channel |
@@ -474,23 +474,31 @@ Two cost types: **per-job** (Claude evaluation, scales with jobs) and **flat mon
 (Apify subscription + n8n hosting). The Apify actor bills $12 / 1,000 jobs, but that
 draws down the flat **$39/mo** Apify subscription — so Apify is effectively $39/mo until
 you exceed its included volume (~$39 ÷ $0.012 ≈ **3,250 jobs/month**). Figures below are
-measured on a 30-profile fleet.
+measured on a fleet of about 30 profiles; monthly figures are for November 2026.
 
-- **Per job (Claude Sonnet 4.6): ~$0.02–0.03** — varies with job-description length
-  (daily run ~$0.020, 7-day backfill ~$0.029)
-- **Flat monthly:** Apify **$39** (covers ~3,250 actor jobs at $12/1k) + n8n hosting
-  **~$30** (varies); SMTP free
+- **Per job (Claude Sonnet 4.6): ~$0.02** — about 3,500 tokens in and 650 out; varies
+  with job-description length (daily run ~$0.020, 7-day backfill ~$0.029)
+- **Flat monthly:** Apify **$39** (covers ~3,250 actor jobs at $12/1k, more beyond that)
+  + n8n Cloud **~$26**; SMTP free
 - **Typical daily** (24h, limit 10) — 2026-06-12: **114 jobs** · **~$2.32 Claude** ·
   55 min · 1 excellent / 7 strong / 20 consider
 - **Single-run ceiling** — one-time 7-day backfill (2026-06-11): **369 jobs** ·
   ~$10.87 Claude · 156 min
 
-**Fleet ≈ $100/month** (~$20 Claude + $39 Apify + ~$30 n8n) ≈ **~$5/user/month** — the
-fleet's ~3,000 jobs/mo fits inside the included Apify volume, so Apify stays flat. A
-**single self-hosted profile** (~4 jobs/day, ~120 jobs/mo) is dominated by that flat $39
-Apify fee, so **~$42/month all-in**. The 7-day backfill is the most a *single run*
-costs, not a week's worth: daily runs reset the per-company limit each day, so recurring
-volume runs higher than one wide backfill.
+**Fleet ≈ $146/month** ($69 Claude + $51 Apify + $25 n8n) across 31 active users ≈
+**$4.70/user/month**, or about $0.043 per job all-in. The fleet now scores 3,400–4,000
+jobs a month, which is past the included Apify volume, so Apify has run $47–51 a month
+since September 2026 instead of the flat $39.
+
+The early estimate of ~$5/user/month has held as the fleet grew: it has stayed between
+$3.74 and $5.08 since June 2026. Flat costs per user fell as users were added ($7.16
+each across 9 users in February 2026, $2.48 across 31 in November), while scoring per
+user rose with volume (13 jobs per user a month then, 109 now).
+
+A **single self-hosted profile** (~4 jobs/day, ~120 jobs/mo) is dominated by the flat
+$39 Apify fee: **~$42/month** with self-hosted n8n, or ~$67 on n8n Cloud. The 7-day
+backfill is the most a *single run* costs, not a week's worth: daily runs reset the
+per-company limit each day, so recurring volume runs higher than one wide backfill.
 
 **ROI:**
 - Time saved: 2-3 hours/day of manual searching
@@ -807,7 +815,7 @@ Change cron schedule in Main v6.2 and modify email query to include last 7 days.
 ## Performance Metrics
 
 **Typical daily run (measured, 30-profile fleet):**
-- Profiles processed:30+ 
+- Profiles processed: ~30
 - Jobs discovered & AI-evaluated: ~110–120
 - Execution time: ~55 minutes (~2 jobs/min, sequential)
 - Email delivery: <1 second per profile
@@ -834,7 +842,7 @@ Change cron schedule in Main v6.2 and modify email query to include last 7 days.
 - ✅ **Per-job AI error handling in Loop Jobs v5.3 (failures logged to `errors` table, loop continues)**
 - ✅ **Claude Sonnet 4.6 for AI evaluation (upgraded from 4.5)**
 - ✅ **Apify breaking-change recovery (Loop Companies v5.3 + Loop Jobs v5.3): migrated to the `career-site-job-listing-api` actor's renamed salary/location fields and removed `remote_derived` usage ahead of the 2026-06-22 deprecation**
-- ✅ Cost-efficient (~$5/user/month at fleet scale; ~$0.02–0.03/job)
+- ✅ Cost-efficient (~$5/user/month at fleet scale; ~$0.02/job for AI scoring)
 - ✅ Complete traceability and monitoring
 
 **Future Enhancements:**
@@ -958,4 +966,4 @@ Interested in having RoleFinder fully managed for you?
 
 **RoleFinder** - Intelligent role monitoring for active job-seekers.
 
-*Last Updated: June 12, 2026*
+*Last Updated: December 24, 2026*
